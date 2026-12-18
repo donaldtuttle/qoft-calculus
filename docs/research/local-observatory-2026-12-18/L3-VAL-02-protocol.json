@@ -1,0 +1,137 @@
+{
+  "baseline_sha256": "3a4523ec2e36ee9e41669d1b9ff52ee55e0f427cbadc5cf9ec0303cae518ebd1",
+  "comparators": "Two L3-VAL-01 rules at full precision, reported as historical controls, outside the four conditions. Threshold rho >= 0.82 means yes and collapsing. Otherwise no with a fixed converging or drifting fallback.",
+  "completion": "Engineering pass requires 14 controls, 588 valid new scored HTTP responses, 196 deterministic forecasts and complete verified ten-tick targets. No automatic extension or full sweep.",
+  "condition_source_sha256": "29d4f48238ce1812cab741190ffd257a1427d6bac5ad843a15c879175380f038",
+  "conditions": {
+    "A": "GPT-OSS current frame only. Common descriptive wording. No historical deltas.",
+    "B": "Same wording as A. Five frames t-8,t-6,t-4,t-2,t and changes over those eight ticks.",
+    "C": "Deterministic numeric persistence forecast on the five rounded frames. Binary yes and collapsing if current rho >= 0.82. Else oscillating when both series reverse and sample CV exceeds 0.15 for rho or 0.30 for drift. CV denominator max(abs(mean),1e-6). Else drifting for drift increase >0.04 or rho decrease >0.04 across eight ticks, equivalent to a ten-tick linear extension >0.05. Otherwise converging.",
+    "D": "Same input as B with the future reference classifier explained in priority order. No target values."
+  },
+  "controls": "Readiness, three UUID isolation trials with A/B/C steps, strict schema check and unscored A/B/D format probes on seed 0 tick 60 from L3-VAL-01. All 14 must pass. No scored window used in probes.",
+  "engine_ticks": 501,
+  "features": "rho, drift, gamma_mag and entropy rounded to 4 decimals, stable and collapse_triggered flags. B and D add endpoint changes for rho, drift and gamma_mag computed on rounded values. One user message per request. No seed, target, tool or prior reply in that request.",
+  "id": "L3-VAL-02",
+  "interpretation": "Four fresh seeds selected without examining trajectories. Descriptive paired pilot. No significance threshold, best-prompt selection, causal or generalization claim. D versus B includes a change in instruction length.",
+  "lookahead": 10,
+  "missing": "All scored calls require strict JSON. No retries, repairs or mode fallback. Keep malformed scored responses and finish collecting if possible. Common valid windows across A/B/C/D only for descriptive paired comparisons. Any invalid output blocks a validated result. Null for empty denominators. No primary estimate unless all four seeds have noncollapsing windows and all scored outputs are valid. Retain uninformative seeds. Report pooled oscillation hits and support, no aggregate recall claim if absent.",
+  "model": "openai/gpt-oss-20b",
+  "prediction_ticks": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190,
+    200,
+    210,
+    220,
+    230,
+    240,
+    250,
+    260,
+    270,
+    280,
+    290,
+    300,
+    310,
+    320,
+    330,
+    340,
+    350,
+    360,
+    370,
+    380,
+    390,
+    400,
+    410,
+    420,
+    430,
+    440,
+    450,
+    460,
+    470,
+    480,
+    490
+  ],
+  "previous_results_sha256": "a8238c9bfc93e98b58e2f524669a7ffd839203d93f2ff11f55b63571cabb5167",
+  "previous_smoke_sha256": "fbea862b33da5c7ed8a6f5242c7dc394c09186f10ae92a84e5f84e2255d77e98",
+  "primary": "Difference B minus A in regime accuracy for ground-truth noncollapsing windows. Compute within each seed then average equally over the four seeds. Positive favors adding trajectory history under the same prompt.",
+  "response_format": {
+    "json_schema": {
+      "name": "trajectory_prediction",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "collapse_next10": {
+            "enum": [
+              "yes",
+              "no"
+            ],
+            "type": "string"
+          },
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "regime": {
+            "enum": [
+              "collapsing",
+              "converging",
+              "drifting",
+              "oscillating"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "collapse_next10",
+          "regime",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  },
+  "sampling": {
+    "max_tokens": 1024,
+    "seed": 0,
+    "stream": false,
+    "temperature": 0.0
+  },
+  "schedule": "Ascending ticks 10 through 490 at stride 10 for each seed in listed order. Cycle ABD, BDA, DAB, ADB, DBA, BAD by zero-based global window index modulo 6. C has no API call.",
+  "secondary": "Same paired subset and weighting for D minus B (instruction effect), D minus C and B minus C (numeric reference). Also compare all four against both prior rules. Separately report full-window accuracy, confusion matrices, class recall including oscillation, macro F1 over four labels (undefined F1 zero), binary P/R/F1, joint confidence for LLMs, agreement and missingness.",
+  "seed_rule": "Take first 8 hex digits of SHA-256 of ASCII L3-VAL-02|<previous_results_sha256>|<i> as unsigned integers. Lowercase digest, zero-based decimal i from 0 to 3. No selection by outcomes or seed substitution.",
+  "seeds": [
+    40572842,
+    303446135,
+    1098528884,
+    1179890346
+  ],
+  "source_sha256": {
+    "layer1_annotator.py": "dc47a985af1343aead8d862411bedf532dd6bc7aa28b877dcf197d8eae15f5b4",
+    "layer3_braid.py": "77d91bf6ca431555cd5524442c52b04526a3434f063826c3c3ec92181dd06b63",
+    "llm_backend.py": "e55e7d09e2f11c74a60c9947a61f4d5c265b4fecc39c19b6a2602b64bf03ac75",
+    "qoft_v51_engine.py": "cbf64dd337c04d9679293146fbdbd03d9760dddf7cf28c2b246ee37e12dc1dee"
+  },
+  "targets": "Any event over t+1 to t+10 inclusive. Original classify_regime on rho and drift at t to t+10 inclusive and the ten future event flags. No truncated windows.",
+  "url": "http://127.0.0.1:1234/v1/chat/completions",
+  "version": 1
+}

@@ -1,0 +1,5 @@
+seed,role,windows,operator_correct,behavioral_correct,converging_fallback_correct,drifting_fallback_correct,regime_matches,both_correct,noncollapsing_windows,operator_noncollapsing_correct,behavioral_noncollapsing_correct,converging_noncollapsing_correct,drifting_noncollapsing_correct
+0,development,49,24,23,30,29,27,14,35,11,14,16,15
+1,validation,49,13,16,25,15,31,9,49,13,16,25,15
+14,validation,49,30,23,36,34,36,20,21,4,4,9,7
+22,validation,49,26,18,35,30,30,14,27,5,7,14,9
