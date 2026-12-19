@@ -196,6 +196,7 @@ Older notes that traced that wording change are private and are not part of this
 | [`docs/agent-skill.md`](docs/agent-skill.md) | Authority and version boundary between the two skill surfaces |
 | [`docs/RELEASE_PLAN.md`](docs/RELEASE_PLAN.md) | Stable and DEVELOP tag coordinates |
 | [Observer memory studies](docs/research/observer-memory-2026-12-18/README.md) | Eight numerical experiments, continuity limits, reproduction guide and proposed precision study |
+| [Fusion boundary review](docs/research/fusion-boundary.md) | How Realization A uses the current state in its merge and what replay checks establish |
 | [Local Observatory](docs/research/local-observatory-2026-12-18/README.md) | GPT-OSS forecasts against numerical rules and a frozen follow-up on trajectory history |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versioned implementation and documentation history |
 
