@@ -294,6 +294,11 @@ maybe Σ◯                         // mean-pool stateHistory window
 phase ← (phase + 1) mod 8
 ```
 
+The sketch shows the two operands of `⊕`. The TypeScript implementation also
+passes the current state to `fuse` and reads `psi.coherence` to scale the update.
+The [fusion boundary review](docs/research/fusion-boundary.md) shows how this
+affects the result even when the two operands stay fixed.
+
 This block records Public Typed Realization A's implemented order. Root
 `SKILL.md` v1.0 is internally contradictory: §3 emits `Ψmeta` before `Λψ`, §4
 and the §5 tick body explicitly emit it after `Λψ`, and the §5 public predicate
