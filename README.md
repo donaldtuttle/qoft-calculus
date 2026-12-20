@@ -196,6 +196,7 @@ Older notes that traced that wording change are private and are not part of this
 | [`docs/agent-skill.md`](docs/agent-skill.md) | Authority and version boundary between the two skill surfaces |
 | [`docs/RELEASE_PLAN.md`](docs/RELEASE_PLAN.md) | Stable and DEVELOP tag coordinates |
 | [Observer memory studies](docs/research/observer-memory-2026-12-18/README.md) | Eight numerical experiments, continuity limits, reproduction guide and proposed precision study |
+| [Fusion boundary review](docs/research/fusion-boundary.md) | How Realization A uses the current state in its merge and what replay checks establish |
 | [Local Observatory](docs/research/local-observatory-2026-12-18/README.md) | GPT-OSS forecasts against numerical rules and a frozen follow-up on trajectory history |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versioned implementation and documentation history |
 
@@ -292,6 +293,11 @@ emit Ψmeta                      // after Λψ; entropy from final ψ
 maybe Σ◯                         // mean-pool stateHistory window
 phase ← (phase + 1) mod 8
 ```
+
+The sketch shows the two operands of `⊕`. The TypeScript implementation also
+passes the current state to `fuse` and reads `psi.coherence` to scale the update.
+The [fusion boundary review](docs/research/fusion-boundary.md) shows how this
+affects the result even when the two operands stay fixed.
 
 This block records Public Typed Realization A's implemented order. Root
 `SKILL.md` v1.0 is internally contradictory: §3 emits `Ψmeta` before `Λψ`, §4
