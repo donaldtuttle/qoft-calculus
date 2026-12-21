@@ -198,6 +198,7 @@ Older notes that traced that wording change are private and are not part of this
 | [Observer memory studies](docs/research/observer-memory-2026-12-18/README.md) | Eight numerical experiments, continuity limits, reproduction guide and proposed precision study |
 | [Fusion boundary review](docs/research/fusion-boundary.md) | How Realization A uses the current state in its merge and what replay checks establish |
 | [Local Observatory](docs/research/local-observatory-2026-12-18/README.md) | GPT-OSS forecasts against numerical rules and a frozen follow-up on trajectory history |
+| [R¹² memory and forecasting](https://github.com/donaldtuttle/R12-app/tree/main/docs/memory-forecast) | Seven synthetic studies and an exploratory analysis of saved lookup scores on the Batch 1.1.1 external-input adapter. These results are specific to that v1 input path. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versioned implementation and documentation history |
 
 ## Public engine, repository apps, and Grok workbench
