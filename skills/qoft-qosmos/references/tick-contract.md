@@ -30,15 +30,14 @@ Compact:
 
 | Slot | When | Who owns it | Required in kernel? |
 |---|---|---|---|
-| Ψmeta_pre | before Λψ | HME overlay, realization-local | no |
+| Ψmeta_pre | before Λψ | Historical HME v2.2 overlay, realization-local | no |
 | Ψmeta_post | after Λψ? | QOFT/QOSMOS kernel | yes, exactly one per tick |
 
 Ψmeta_pre and Ψmeta_post are named emission slots of the Ψmeta operator. They do not expand the closed glyph set.
 
-HME pairing: HME may emit Ψmeta_pre for diagnostics. If compatibility with this
-candidate contract is required, an adapter must also emit Ψmeta_post after Λψ.
-Finalizing the HME pre record after the decision does not make it a kernel post
-record. See companion skill `hme`.
+The historical HME overlay may emit Ψmeta_pre for diagnostics. Finalizing
+a pre-decision measurement later cannot replace the required Ψmeta_post.
+See [Pairing with HME](install.md#pairing-with-hme) for the standalone API.
 
 Required Ψmeta_post fields every tick:
 

@@ -21,7 +21,7 @@ From your agent project directory, run:
 npx skills add https://github.com/donaldtuttle/qoft-calculus/tree/main/skills/qoft-qosmos --skill qoft-qosmos
 ```
 
-Installs the portable **Kernel v1.1 DEVELOP candidate**, for explicit invocation only. This does not install, replace, or adopt the authoritative root v1.0 operator contract. The candidate's companion-version boundary remains unchanged.
+Installs the portable **Kernel v1.1 DEVELOP candidate**, for explicit invocation only. This does not install, replace, or adopt the authoritative root v1.0 operator contract. HME is optional. The [pairing guide](skills/qoft-qosmos/references/install.md#pairing-with-hme) covers the standalone HME 3.1.0 memory API and the limits of that pairing.
 
 ## What is this?
 

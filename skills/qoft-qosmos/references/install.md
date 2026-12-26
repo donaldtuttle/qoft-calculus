@@ -49,8 +49,18 @@ Cursor, Codex CLI, Gemini agent hosts, and any client that implements agentskill
 
 ## Pairing with HME
 
-Install `hme` (v2.2.1+) beside this skill. When a task needs reconstructive memory, ranked retrieval, or QMesh lineage, load `hme`. Do not fold HME algorithms into this calculus file.
+The calculus works independently. For memory experiments, follow the
+[HME setup](https://github.com/donaldtuttle/HME#install-the-agent-skill-with-skillssh)
+and its evaluation license. The optional `hme` companion uses the standalone
+`hme_engine.HMEEngine` API from `holographic-memory-engine` 3.1.0.
 
-Tick pairing: this candidate profile emits Ψmeta_post after Λψ. HME may emit
-Ψmeta_pre before Λψ. Those are slots of Ψmeta, not two glyphs, and an HME pre
-record does not replace the candidate profile's post record.
+- Write with `engine.encode_memory(..., operation="write")`, rank with
+  `engine.retrieve_memory(...)` and inspect `engine.lineage.to_dict()`.
+  A realization must specify how those calls support Σ◯ or Θλ.
+- Keep archived QMesh records and IDs separate from `hme-v3` records. See
+  [HME migration](https://github.com/donaldtuttle/HME/blob/main/docs/MIGRATION_V3.md).
+- The optional `hme_runtime.FieldRuntime` finalizes telemetry after its event
+  decision and optional write. Its measurements precede the decision. That
+  telemetry alone cannot establish Kernel v1.1 compatibility. An adapter must
+  emit exactly one Ψmeta_post after Λψ? and before the memory commit as specified
+  by the [candidate tick contract](tick-contract.md).
