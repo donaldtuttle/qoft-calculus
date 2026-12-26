@@ -1,5 +1,6 @@
 # qoft-calculus
 
+[![skills.sh](https://skills.sh/b/donaldtuttle/qoft-calculus)](https://skills.sh/donaldtuttle/qoft-calculus)
 [![CI](https://github.com/donaldtuttle/qoft-calculus/actions/workflows/ci.yml/badge.svg)](https://github.com/donaldtuttle/qoft-calculus/actions/workflows/ci.yml)
 ![Node 22.12+](https://img.shields.io/badge/Node-22.12%2B-339933?logo=nodedotjs&logoColor=white)
 ![Package 1.0.2](https://img.shields.io/badge/package-1.0.2-2563EB)
