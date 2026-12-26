@@ -12,6 +12,16 @@
 
 `qoft-calculus` is a deterministic TypeScript reference engine and agent-facing contract for studying typed recursive state updates. It is for developers and researchers who want an inspectable implementation, ablations, and reproducible traces, not evidence that QOFT describes physics, consciousness, or neural dynamics.
 
+## Install the agent skill with skills.sh
+
+From your agent project directory, run:
+
+```sh
+npx skills add https://github.com/donaldtuttle/qoft-calculus/tree/main/skills/qoft-qosmos --skill qoft-qosmos
+```
+
+Installs the portable **Kernel v1.1 DEVELOP candidate**, for explicit invocation only. This does not install, replace, or adopt the authoritative root v1.0 operator contract. The candidate's companion-version boundary remains unchanged.
+
 ## What is this?
 
 A TypeScript reference implementation that turns a typed state-update
